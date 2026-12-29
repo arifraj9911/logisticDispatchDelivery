@@ -91,8 +91,31 @@ export function AdminPage() {
   };
 
   const handleStatusChange = (shipmentId: number, status: ShipmentStatus) => {
+    const shipment = allShipments.find((item) => item.id === shipmentId);
+    if (!shipment) return;
+
+    if (status === 'Out for Delivery' && shipment.assignedDriverId === null) {
+      dispatch(
+        assignShipmentToDriver({
+          shipmentId,
+          driverId: DEMO_ACCOUNTS.DRIVER_EMAIL,
+        }),
+      );
+      setToast({
+        message: `${shipment.trackingId} set to Out for Delivery and assigned to ${DEMO_ACCOUNTS.DRIVER_EMAIL}.`,
+        severity: 'success',
+      });
+      return;
+    }
+
     dispatch(updateShipmentStatus({ id: shipmentId, status }));
-    setToast({ message: `Status updated to ${status}.`, severity: 'info' });
+    setToast({
+      message:
+        status === 'Unassigned'
+          ? `${shipment.trackingId} returned to Unassigned Pool.`
+          : `${shipment.trackingId} status updated to ${status}.`,
+      severity: 'info',
+    });
   };
 
   return (

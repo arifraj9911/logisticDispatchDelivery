@@ -72,8 +72,6 @@ export function RouteStopCard({ shipment, routeIndex, onDeliver, onFail }: Route
         boxShadow: isDragging ? '0 12px 28px rgba(15, 23, 42, 0.16)' : 'none',
         opacity: isDragging ? 0.94 : 1,
         bgcolor: isDelivered ? '#F0FDF4' : 'background.paper',
-        transitionProperty: 'border-color, box-shadow, background-color',
-        transitionDuration: '150ms',
       }}
     >
       <CardContent sx={{ p: { xs: 2, sm: 2.5 }, '&:last-child': { pb: { xs: 2, sm: 2.5 } } }}>

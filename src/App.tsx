@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { FullScreenLoader } from '@/components/FullScreenLoader';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { APP_ROUTES, getDefaultRouteForRole } from '@/constants/auth';
@@ -67,9 +68,11 @@ function AppBootstrap() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <AppBootstrap />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AppBootstrap />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 
