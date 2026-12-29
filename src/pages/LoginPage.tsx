@@ -1,7 +1,7 @@
-import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
+import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import {
   Alert,
   Box,
@@ -16,19 +16,24 @@ import {
   Stack,
   TextField,
   Typography,
-} from '@mui/material';
-import { useRef, useState, type FormEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
-import { FullScreenLoader } from '@/components/FullScreenLoader';
-import { DEMO_ACCOUNTS, getDefaultRouteForRole } from '@/constants/auth';
+} from "@mui/material";
+import { useRef, useState, type FormEvent } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { FullScreenLoader } from "@/components/FullScreenLoader";
+import { DEMO_ACCOUNTS, getDefaultRouteForRole } from "@/constants/auth";
 import {
   getFirebaseConfigurationError,
   mapFirebaseAuthError,
   signInWithEmail,
-} from '@/services/authService';
-import { clearAuthError, setAuthError, setAuthLoading, setAuthUser } from '@/store/authSlice';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { selectAuthState } from '@/store/selectors';
+} from "@/services/authService";
+import {
+  clearAuthError,
+  setAuthError,
+  setAuthLoading,
+  setAuthUser,
+} from "@/store/authSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { selectAuthState } from "@/store/selectors";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,10 +45,15 @@ interface FieldErrors {
 export function LoginPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { user, isInitialized, loading, error: authError } = useAppSelector(selectAuthState);
+  const {
+    user,
+    isInitialized,
+    loading,
+    error: authError,
+  } = useAppSelector(selectAuthState);
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
@@ -63,15 +73,15 @@ export function LoginPage() {
     const trimmedEmail = email.trim();
 
     if (!trimmedEmail) {
-      errors.email = 'Email address is required.';
+      errors.email = "Email address is required.";
     } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      errors.email = 'Enter a valid email address.';
+      errors.email = "Enter a valid email address.";
     }
 
     if (!password) {
-      errors.password = 'Password is required.';
+      errors.password = "Password is required.";
     } else if (password.length < 6) {
-      errors.password = 'Password must be at least 6 characters.';
+      errors.password = "Password must be at least 6 characters.";
     }
 
     setFieldErrors(errors);
@@ -90,7 +100,9 @@ export function LoginPage() {
     try {
       const authenticatedUser = await signInWithEmail(email, password);
       dispatch(setAuthUser(authenticatedUser));
-      navigate(getDefaultRouteForRole(authenticatedUser.role), { replace: true });
+      navigate(getDefaultRouteForRole(authenticatedUser.role), {
+        replace: true,
+      });
     } catch (error) {
       dispatch(setAuthError(mapFirebaseAuthError(error)));
     }
@@ -106,29 +118,33 @@ export function LoginPage() {
   return (
     <Box
       sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
         py: 4,
         px: 2,
-        background: 'linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 50%, #F0FDFA 100%)',
+        background:
+          "linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 50%, #F0FDFA 100%)",
       }}
     >
       <Container maxWidth="xs">
-        <Card sx={{ boxShadow: '0 12px 32px rgba(15, 23, 42, 0.08)' }}>
+        <Card sx={{ boxShadow: "0 12px 32px rgba(15, 23, 42, 0.08)" }}>
           <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
             <Stack spacing={3}>
-              <Stack spacing={1.25} sx={{ alignItems: 'center', textAlign: 'center' }}>
+              <Stack
+                spacing={1.25}
+                sx={{ alignItems: "center", textAlign: "center" }}
+              >
                 <Box
                   sx={{
                     width: 48,
                     height: 48,
                     borderRadius: 2.5,
-                    bgcolor: 'primary.main',
-                    color: 'primary.contrastText',
-                    display: 'grid',
-                    placeItems: 'center',
+                    bgcolor: "primary.main",
+                    color: "primary.contrastText",
+                    display: "grid",
+                    placeItems: "center",
                   }}
                 >
                   <LocalShippingOutlinedIcon />
@@ -137,7 +153,11 @@ export function LoginPage() {
                   <Typography variant="h3" component="h1">
                     Dispatch Console
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ mt: 0.5 }}
+                  >
                     Sign in to access your dispatch or driver route workspace
                   </Typography>
                 </Box>
@@ -146,12 +166,19 @@ export function LoginPage() {
               {configError && <Alert severity="warning">{configError}</Alert>}
 
               {authError && (
-                <Alert severity="error" onClose={() => dispatch(clearAuthError())}>
+                <Alert
+                  severity="error"
+                  onClose={() => dispatch(clearAuthError())}
+                >
                   {authError}
                 </Alert>
               )}
 
-              <Box component="form" noValidate onSubmit={(e) => void handleSubmit(e)}>
+              <Box
+                component="form"
+                noValidate
+                onSubmit={(e) => void handleSubmit(e)}
+              >
                 <Stack spacing={2}>
                   <TextField
                     label="Email Address"
@@ -164,7 +191,10 @@ export function LoginPage() {
                     onChange={(event) => {
                       setEmail(event.target.value);
                       if (fieldErrors.email) {
-                        setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                        setFieldErrors((prev) => ({
+                          ...prev,
+                          email: undefined,
+                        }));
                       }
                     }}
                     error={Boolean(fieldErrors.email)}
@@ -173,7 +203,7 @@ export function LoginPage() {
 
                   <TextField
                     label="Password"
-                    type={showPassword ? 'text' : 'password'}
+                    type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     fullWidth
                     required
@@ -183,7 +213,10 @@ export function LoginPage() {
                     onChange={(event) => {
                       setPassword(event.target.value);
                       if (fieldErrors.password) {
-                        setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                        setFieldErrors((prev) => ({
+                          ...prev,
+                          password: undefined,
+                        }));
                       }
                     }}
                     error={Boolean(fieldErrors.password)}
@@ -193,7 +226,9 @@ export function LoginPage() {
                         endAdornment: (
                           <InputAdornment position="end">
                             <IconButton
-                              aria-label={showPassword ? 'Hide password' : 'Show password'}
+                              aria-label={
+                                showPassword ? "Hide password" : "Show password"
+                              }
                               onClick={() => setShowPassword((prev) => !prev)}
                               edge="end"
                               size="small"
@@ -220,12 +255,16 @@ export function LoginPage() {
                     sx={{ py: 1.25 }}
                   >
                     {loading ? (
-                      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{ alignItems: "center" }}
+                      >
                         <CircularProgress size={18} color="inherit" />
                         <span>Signing In…</span>
                       </Stack>
                     ) : (
-                      'Sign In'
+                      "Sign In"
                     )}
                   </Button>
                 </Stack>
@@ -243,7 +282,9 @@ export function LoginPage() {
                   color="primary"
                   fullWidth
                   disabled={loading}
-                  startIcon={<AdminPanelSettingsOutlinedIcon fontSize="small" />}
+                  startIcon={
+                    <AdminPanelSettingsOutlinedIcon fontSize="small" />
+                  }
                   onClick={() => handleFillDemoEmail(DEMO_ACCOUNTS.ADMIN_EMAIL)}
                 >
                   Fill Admin Demo
@@ -254,14 +295,12 @@ export function LoginPage() {
                   fullWidth
                   disabled={loading}
                   startIcon={<LocalShippingOutlinedIcon fontSize="small" />}
-                  onClick={() => handleFillDemoEmail(DEMO_ACCOUNTS.DRIVER_EMAIL)}
+                  onClick={() =>
+                    handleFillDemoEmail(DEMO_ACCOUNTS.DRIVER_EMAIL)
+                  }
                 >
                   Fill Driver Demo
                 </Button>
-                <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
-                  Fills the demo email (<code>admin@dispatch.demo</code> or{' '}
-                  <code>driver@dispatch.demo</code>). Enter your Firebase password to sign in.
-                </Typography>
               </Stack>
             </Stack>
           </CardContent>
