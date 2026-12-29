@@ -114,7 +114,6 @@ src/
 
 - Node.js (v22.18+ or v24 LTS recommended; note latest `firebase` declares `node >= 24.12.0` engine warnings)
 - npm 10+
-- A Firebase project with **Authentication → Email/Password** enabled
 
 ### 1. Install Dependencies
 
@@ -122,39 +121,38 @@ src/
 npm install
 ```
 
-### 2. Configure Firebase Authentication
+### 2. Configure Environment Variables
 
-1. Open the [Firebase Console](https://console.firebase.google.com/) and create or select a project.
-2. Navigate to **Build → Authentication → Sign-in method** and enable **Email/Password**.
-3. Navigate to **Authentication → Users** and create the two demo accounts:
-   - `admin@dispatch.demo`
-   - `driver@dispatch.demo`
-4. Open **Project Settings → General → Your apps → Web app (`</>`)** to copy your config values.
+The ready-to-use Firebase Web App credentials for this demo project are included in `.env.example`. Copy `.env.example` directly into a new `.env` file in the project root (`.env` is gitignored):
 
-### 3. Configure Environment Variables
-
-Copy `.env.example` to `.env` and fill in your Firebase Web App credentials (`.env` is gitignored):
-
+**macOS / Linux / Git Bash:**
 ```bash
 cp .env.example .env
 ```
 
-#### `.env.example` Template
-
-```env
-# Firebase Authentication Configuration
-# Copy this file to `.env` and replace placeholder values with your Firebase Web App config.
-# Firebase Console -> Project Settings -> General -> Your apps -> Web app
-
-VITE_FIREBASE_API_KEY=your_api_key_here
-VITE_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_STORAGE_BUCKET=your_project_id.firebasestorage.app
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
-VITE_FIREBASE_APP_ID=your_app_id
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
 ```
 
-### 4. Start the Development Server
+After copying `.env.example` to `.env`, the application will automatically load the required `VITE_FIREBASE_*` keys on startup:
+
+```env
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=...
+VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+```
+
+> **Optional — Using your own Firebase project:**
+> 1. Open the [Firebase Console](https://console.firebase.google.com/) and create or select a project.
+> 2. Enable **Build → Authentication → Sign-in method → Email/Password**.
+> 3. Under **Authentication → Users**, create `admin@dispatch.demo` and `driver@dispatch.demo`.
+> 4. Copy your Web App config from **Project Settings → General → Your apps** and replace the values inside `.env`.
+
+### 3. Start the Development Server
 
 ```bash
 npm run dev

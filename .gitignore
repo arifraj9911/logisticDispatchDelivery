@@ -17,6 +17,10 @@ dist-ssr
 .env.*
 !.env.example
 
+# Internal planning docs
+code_artifact.md
+workflow.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -28,5 +32,4 @@ dist-ssr
 *.sln
 *.sw?
 
-code_artifact.md
-workflow.md
+
